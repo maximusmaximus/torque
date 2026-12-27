@@ -1,0 +1,20 @@
+# Torque
+
+Sample-free procedural engine AudioWorklet instrument and depth-layered kinetic-reel poster studio built from https://github.com/maximusmaximus/atelier (`research/2026-12-24-torque.md`).
+
+- **Live App:** https://torque.maxinfeld-artshow.workers.dev
+- **GitHub Pages Demo:** https://maximusmaximus.github.io/torque/
+- **MCP Endpoint:** https://torque.maxinfeld-artshow.workers.dev/mcp (Streamable HTTP, JSON-RPC 2.0)
+- **Discovery:** https://torque.maxinfeld-artshow.workers.dev/.well-known/mcp.json
+- **OG Image:** https://torque.maxinfeld-artshow.workers.dev/og/<id>.png (1200x630 PNG)
+
+## MCP Tools
+
+- `torque_info`: Return Torque metadata, endpoints, and capabilities.
+- `torque_list_presets`: List starter engine rigs, visual themes, and microphone perspectives.
+- `torque_step_physics`: Advance firing-order engine RPM, gear, and g-meter physics.
+- `torque_caption_cue`: Resolve the active beat/RPM/shift-locked kinetic caption cue.
+- `torque_generate_wav_meta`: Synthesize a sample-free 48 kHz PCM WAV buffer and return duration/bytes/RMS.
+- `torque_validate_rig`: Validate a `.torque.json` rig bundle.
+- `torque_create_draft`: Encode a validated rig into a remixable share URL + 1200x630 OG card (`actor_kind=agent`).
+- `torque_export_spec`: Export a starter `.torque.json` rig bundle.

@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Torque — Procedural Engine Synth &amp; Kinetic Reel Studio</title>
+  <meta name="description" content="Sample-free procedural engine AudioWorklet instrument and depth-layered kinetic-reel poster studio with remote MCP." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23141210'/%3E%3Cpath d='M16 44 A20 20 0 1 1 48 44' fill='none' stroke='%23ff6b2b' stroke-width='5' stroke-linecap='round'/%3E%3Cline x1='32' y1='42' x2='44' y2='24' stroke='%23faf4ec' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="boot-loader" class="boot-loader" role="status" aria-live="polite" aria-label="Loading Torque">
+    <svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true">
+      <path d="M22 68 A32 32 0 1 1 74 68" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" />
+      <g class="ticks">
+        <line x1="48" y1="18" x2="48" y2="25" stroke="currentColor" stroke-width="3" />
+        <line x1="25" y1="30" x2="30" y2="35" stroke="currentColor" stroke-width="3" />
+        <line x1="71" y1="30" x2="66" y2="35" stroke="currentColor" stroke-width="3" />
+        <line x1="20" y1="54" x2="27" y2="54" stroke="currentColor" stroke-width="3" />
+        <line x1="76" y1="54" x2="69" y2="54" stroke="currentColor" stroke-width="3" />
+      </g>
+      <line class="needle" x1="48" y1="56" x2="66" y2="34" stroke="var(--fg)" stroke-width="4" stroke-linecap="round" />
+    </svg>
+  </div>
+
+  <header class="topbar">
+    <div class="head">
+      <div>
+        <h1>Torque</h1>
+        <p class="subtitle">Sample-free procedural engine synth &amp; depth-layered kinetic-reel poster studio.</p>
+      </div>
+      <div class="status" id="status-line" aria-live="polite">950 RPM · G1 · 0 km/h</div>
+    </div>
+    <div id="pages-banner" class="banner" hidden>
+      Static GitHub Pages showcase — procedural synth, WAV bounce, kinetic reels, IndexedDB saves &amp; PNG/SVG exports run locally.
+      <a href="https://torque.maxinfeld-artshow.workers.dev">Open full Cloudflare Worker app</a> for cloud sync, share links, OG cards &amp; phone pedal pairing.
+    </div>
+  </header>
+
+  <main class="layout">
+    <div class="stack">
+      <section class="panel" aria-labelledby="h-stage">
+        <div class="head">
+          <h2 id="h-stage">Depth Stage</h2>
+          <button type="button" class="info-btn" aria-label="About Depth Stage" aria-expanded="false" aria-controls="pop-stage">i</button>
+        </div>
+        <div id="pop-stage" class="popover" hidden>
+          Live engine physics (RPM, firing pulses, g-force) choreograph bold typography layered behind the foreground silhouette cutout. Toggle G-Meter Overlay or adjust Parallax Depth; optionally load a local image cutout (stays strictly on-device).
+        </div>
+        <canvas id="stage-canvas" width="760" height="420" aria-label="Interactive Torque depth stage"></canvas>
+        <div class="row">
+          <button type="button" id="btn-gmeter" aria-pressed="true">G-Meter Overlay</button>
+          <label class="file-btn" for="inp-cutout">Subject Cutout</label>
+          <input id="inp-cutout" type="file" accept="image/*" class="sr-only" />
+        </div>
+        <label for="rng-parallax">Parallax Depth <span id="lbl-parallax">0.65</span></label>
+        <input id="rng-parallax" type="range" min="0" max="1" step="0.05" value="0.65" />
+      </section>
+
+      <section class="panel" aria-labelledby="h-captions">
+        <div class="head">
+          <h2 id="h-captions">Caption Sequencer</h2>
+          <button type="button" class="info-btn" aria-label="About Caption Sequencer" aria-expanded="false" aria-controls="pop-captions">i</button>
+        </div>
+        <div id="pop-captions" class="popover" hidden>
+          One cue per line. Trigger Mode chooses whether words advance on gear shifts, RPM threshold bands, or firing-order pulses. Switch Style Theme anytime to recolor the depth stage and exported OG poster.
+        </div>
+        <label for="txt-captions">Beat-locked captions (one per line)</label>
+        <textarea id="txt-captions" rows="4" spellcheck="false" maxlength="400"></textarea>
+        <div class="grid2">
+          <div>
+            <label for="sel-trigger">Trigger Mode</label>
+            <select id="sel-trigger">
+              <option value="shift">Gear Shift</option>
+              <option value="rpm">RPM Band</option>
+              <option value="pulse">Firing Pulse</option>
+            </select>
+          </div>
+          <div>
+            <label for="sel-theme">Style Theme</label>
+            <select id="sel-theme">
+              <option value="kinetic-orange">Kinetic Orange</option>
+              <option value="neon-vault">Neon Vault</option>
+              <option value="blueprint">Blueprint</option>
+              <option value="editorial-mono">Editorial Mono</option>
+            </select>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="stack">
+      <section class="panel" aria-labelledby="h-synth">
+        <div class="head">
+          <h2 id="h-synth">Engine Synth Rack</h2>
+          <button type="button" class="info-btn" aria-label="About Engine Synth Rack" aria-expanded="false" aria-controls="pop-synth">i</button>
+        </div>
+        <div id="pop-synth" class="popover" hidden>
+          Synthesizes cylinder combustion impulses in real time with zero audio samples. Change cylinder preset, redline, exhaust warmth, or Mic Perspective (Outside, Engine Bay, Cabin) to sculpt acoustic resonance.
+        </div>
+        <div class="grid2">
+          <div>
+            <label for="sel-preset">Engine rig</label>
+            <select id="sel-preset"></select>
+          </div>
+          <div>
+            <label for="sel-persp">Mic Perspective</label>
+            <select id="sel-persp">
+              <option value="outside">Outside</option>
+              <option value="engine-bay">Engine Bay</option>
+              <option value="cabin">Cabin</option>
+            </select>
+          </div>
+        </div>
+        <p id="firing-badge" class="status">Firing Order: I5 · 1-2-4-5-3</p>
+        <div class="grid2">
+          <div>
+            <label for="rng-redline">Redline RPM <span id="lbl-redline">7800</span></label>
+            <input id="rng-redline" type="range" min="4000" max="11000" step="100" value="7800" />
+          </div>
+          <div>
+            <label for="rng-warmth">Exhaust Resonance <span id="lbl-warmth">0.72</span></label>
+            <input id="rng-warmth" type="range" min="0.1" max="1" step="0.02" value="0.72" />
+          </div>
+        </div>
+        <div class="row">
+          <button type="button" id="btn-audio" class="primary" aria-pressed="false">Start Engine Audio</button>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="h-pedals">
+        <div class="head">
+          <h2 id="h-pedals">Pedal &amp; Shifter Deck</h2>
+          <button type="button" class="info-btn" aria-label="About Pedal and Shifter Deck" aria-expanded="false" aria-controls="pop-pedals">i</button>
+        </div>
+        <div id="pop-pedals" class="popover" hidden>
+          Drive live with Autopilot, sliders, keyboard (W throttle, S brake, Space launch/clutch, Z/X shift), or optional mobile Tilt Pedal. Launch Control bounces revs at the staging limiter for dramatic kinetic hits.
+        </div>
+        <label for="rng-throttle">Throttle <span id="lbl-throttle">0%</span></label>
+        <input id="rng-throttle" type="range" min="0" max="1" step="0.02" value="0" />
+        <label for="rng-brake">Brake <span id="lbl-brake">0%</span></label>
+        <input id="rng-brake" type="range" min="0" max="1" step="0.02" value="0" />
+        <div class="row">
+          <button type="button" id="btn-down">Gear -</button>
+          <button type="button" id="btn-up">Gear +</button>
+          <button type="button" id="btn-launch" aria-pressed="false">Launch Control</button>
+          <button type="button" id="btn-autopilot" aria-pressed="true">Autopilot</button>
+          <button type="button" id="btn-tilt" aria-pressed="false">Enable Tilt Pedal</button>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="h-export">
+        <div class="head">
+          <h2 id="h-export">Record &amp; Share</h2>
+          <button type="button" class="info-btn" aria-label="About Record and Share" aria-expanded="false" aria-controls="pop-export">i</button>
+        </div>
+        <div id="pop-export" class="popover" hidden>
+          Rigs auto-save locally to IndexedDB. Bounce a sample-free 48 kHz WAV audio stem, export PNG or SVG poster frames, capture a 4s WebM kinetic reel, import/export .torque.json rigs, pair a phone pedal via 6-character code, or copy a remixable share link.
+        </div>
+        <div class="row">
+          <button type="button" id="btn-wav" class="primary">Bounce 48 kHz WAV</button>
+          <button type="button" id="btn-png">Export PNG</button>
+          <button type="button" id="btn-svg">Export SVG</button>
+          <button type="button" id="btn-reel">Capture 4s Reel</button>
+        </div>
+        <div class="row">
+          <button type="button" id="btn-json">Export JSON</button>
+          <label class="file-btn" for="inp-import">Import JSON / TXT</label>
+          <input id="inp-import" type="file" accept=".json,.txt,application/json,text/plain" class="sr-only" />
+          <button type="button" id="btn-pair">Pair Phone</button>
+          <button type="button" id="btn-share">Copy Share Link</button>
+        </div>
+        <p id="export-note" class="status">Auto-saves locally via IndexedDB.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>
+      <a href="/privacy">Privacy &amp; Cookies</a> ·
+      <a href="/terms">Terms</a> ·
+      <a href="/llms.txt">llms.txt</a> ·
+      <a href="/mcp">MCP</a> ·
+      <a href="https://github.com/maximusmaximus/torque">GitHub Repo</a> ·
+      <a href="https://github.com/maximusmaximus/atelier">Atelier Spec</a>
+    </p>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

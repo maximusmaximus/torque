@@ -1,0 +1,32 @@
+name: Sync Atelier Hub
+
+on:
+  workflow_run:
+    workflows: ["CI", "Deploy GitHub Pages"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  dispatch:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Dispatch update to maximusmaximus/atelier if ATELIER_HUB_TOKEN is configured
+        env:
+          ATELIER_HUB_TOKEN: ${{ secrets.ATELIER_HUB_TOKEN }}
+          RUN_URL: ${{ github.event.workflow_run.html_url || '' }}
+        run: |
+          if [ -z "$ATELIER_HUB_TOKEN" ]; then
+            echo "ATELIER_HUB_TOKEN not configured; daily atelier monitor.yml will reconcile status."
+            exit 0
+          fi
+          PROJECT="$(node -e 'console.log(JSON.parse(require("fs").readFileSync(".atelier.json","utf8")).project)')"
+          curl -fsSL -X POST "https://api.github.com/repos/maximusmaximus/atelier/dispatches" \
+            -H "Authorization: Bearer $ATELIER_HUB_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            -d "{\"event_type\":\"atelier_project_update\",\"client_payload\":{\"project\":\"$PROJECT\",\"ci\":\"$RUN_URL\"}}"

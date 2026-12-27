@@ -1,0 +1,10 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.maximusmaximus/torque",
+  "title": "Torque",
+  "description": "Sample-free procedural engine synth and depth-layered kinetic-reel poster studio with remote MCP.",
+  "websiteUrl": "https://torque.maxinfeld-artshow.workers.dev",
+  "repository": { "url": "https://github.com/maximusmaximus/torque", "source": "github" },
+  "version": "1.0.0",
+  "remotes": [{ "type": "streamable-http", "url": "https://torque.maxinfeld-artshow.workers.dev/mcp" }]
+}

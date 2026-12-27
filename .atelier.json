@@ -1,0 +1,8 @@
+{
+  "spec": "maximusmaximus/atelier",
+  "brief": "research/2026-12-24-torque.md",
+  "project": "torque",
+  "mcp": "/mcp",
+  "buildModel": "gemini-helium-xhigh",
+  "matrixWeek": "2026-W52"
+}

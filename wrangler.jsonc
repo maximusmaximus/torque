@@ -1,0 +1,60 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "torque",
+  "main": "src/worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/healthz", "/mcp", "/.well-known/*", "/llms.txt", "/s/*", "/og/*", "/api/*", "/ws/*", "/privacy", "/terms"]
+  },
+  "observability": { "enabled": true },
+  "vars": {
+    "APP_NAME": "torque",
+    "APP_TITLE": "Torque",
+    "SPEC_REPO": "maximusmaximus/atelier",
+    "PAGES_URL": "https://maximusmaximus.github.io/torque/"
+  },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "torque-db", "database_id": "e70878dc-377b-4304-bab7-5a86c85dc1d0" }
+  ],
+  "r2_buckets": [
+    { "binding": "MEDIA", "bucket_name": "torque-media" }
+  ],
+  "kv_namespaces": [
+    { "binding": "KV", "id": "1d31ebfff01b4ec289ee3bdad5ad853e" }
+  ],
+  "durable_objects": {
+    "bindings": [
+      { "name": "PAIRING_ROOM", "class_name": "PairingRoom" }
+    ]
+  },
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["PairingRoom"] }
+  ],
+  "env": {
+    "staging": {
+      "name": "torque-staging",
+      "vars": { "APP_NAME": "torque", "APP_TITLE": "Torque (Staging)", "SPEC_REPO": "maximusmaximus/atelier", "PAGES_URL": "https://maximusmaximus.github.io/torque/" }
+    },
+    "production": {
+      "name": "torque",
+      "vars": { "APP_NAME": "torque", "APP_TITLE": "Torque", "SPEC_REPO": "maximusmaximus/atelier", "PAGES_URL": "https://maximusmaximus.github.io/torque/" },
+      "d1_databases": [
+        { "binding": "DB", "database_name": "torque-db", "database_id": "e70878dc-377b-4304-bab7-5a86c85dc1d0" }
+      ],
+      "r2_buckets": [
+        { "binding": "MEDIA", "bucket_name": "torque-media" }
+      ],
+      "kv_namespaces": [
+        { "binding": "KV", "id": "1d31ebfff01b4ec289ee3bdad5ad853e" }
+      ],
+      "durable_objects": {
+        "bindings": [
+          { "name": "PAIRING_ROOM", "class_name": "PairingRoom" }
+        ]
+      }
+    }
+  }
+}

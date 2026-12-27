@@ -1,0 +1,7 @@
+{
+  "name": "torque",
+  "version": "1.0.0",
+  "description": "Sample-free procedural engine synth and depth-layered kinetic-reel poster studio with MCP.",
+  "mcpServers": { "torque": { "httpUrl": "https://torque.maxinfeld-artshow.workers.dev/mcp", "timeout": 30000 } },
+  "contextFileName": "GEMINI.md"
+}
